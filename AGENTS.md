@@ -1,18 +1,21 @@
 # AGENTS.md: guide for a coding agent (Claude Code, Codex, Gemini...)
 
-You are helping someone do what this repo did, on **their own** TV or projector. This repo is the record of
-one finished project on a Valerion StreamMaster Plus 2 (Hisense board `hengshan`, Google TV 12). Read
-[DISCLAIMER.md](DISCLAIMER.md), then this file, then the docs it points to before touching any device.
+You are helping someone put SleekTV on **their own** Valerion projector, or adapt it to another Android TV /
+Google TV device. SleekTV was built and tested on a Valerion StreamMaster Plus 2 (Hisense board `hengshan`,
+Google TV 12). Read [DISCLAIMER.md](DISCLAIMER.md), then this file, then the docs it points to before touching
+any device.
 
 ## What to read, in this order
-1. [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md): what was true of that projector (and may not be of theirs).
+1. [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md): what was true of that projector (and may not be of theirs),
+   and [docs/WORKAROUNDS.md](docs/WORKAROUNDS.md): the Google TV limits and how the app gets around them.
+   Not a Valerion: [docs/OTHER-ANDROID-TV.md](docs/OTHER-ANDROID-TV.md).
 2. [docs/DEBLOAT.md](docs/DEBLOAT.md) and [docs/TWEAKS.md](docs/TWEAKS.md): what was changed, with undo commands.
-3. [docs/ADAPTING.md](docs/ADAPTING.md): every place in the code that is specific to that device, home or owner.
+3. [docs/ADAPTING.md](docs/ADAPTING.md): every place in the code that is specific to that device or home.
 4. [android/ARCHITECTURE.md](android/ARCHITECTURE.md): how the app works (one page).
 5. [docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md) and [docs/DESIGN.md](docs/DESIGN.md): the order things
    were done in, and why the screen looks as it does.
 
-## The owner decides; you do the work
+## The person you work for decides; you do the work
 - The person you work for may not be a developer. Write to them in their language, short and plain.
 - Everything that shows on the screen is their choice. Before any visual change, show a picture (a mockup
   rendered in a headless browser, or a Paparazzi picture of the app) and ask. One or two questions at a time.
@@ -20,7 +23,7 @@ one finished project on a Valerion StreamMaster Plus 2 (Hisense board `hengshan`
   yes for that step. Downloads: say what, from where and how big, then wait for a yes.
 
 ## Safety rules for the device (non-negotiable)
-These kept the projector working through 11 sessions. Keep them on any device.
+These kept the Valerion working through the whole project. Keep them on any device.
 - **Back up first**: save the package list with states (`pm list packages -f -u`, `pm list packages -d`),
   the settings (`settings list secure`, `global`, `system`), the Home (`cmd package resolve-activity -c
   android.intent.category.HOME -a android.intent.action.MAIN`), the screensaver and the inputs, on the computer.
@@ -29,7 +32,7 @@ These kept the projector working through 11 sessions. Keep them on any device.
   after checking that each package is installed and enabled; record what you disabled so `pm enable` can undo
   it. Never `pm uninstall` a system package, never clear an app's data, never factory reset, never touch
   firmware, bootloader or recovery. Check the device after every batch.
-- **An unclear package stays on.** Ask the owner. Keep everything that runs the hardware: on a projector the
+- **An unclear package stays on.** Ask the user. Keep everything that runs the hardware: on a projector the
   laser/lamp engine, focus, keystone, the camera used for auto focus, fan, picture, sound, the remote and its
   Bluetooth pairing, HDMI/CEC, USB, network, OTA updates and the maker's menus.
 - **Never start** factory or store-mode apps (here `com.vt.factory`, `com.vt.storemode`). On Hisense boards
@@ -46,9 +49,9 @@ These kept the projector working through 11 sessions. Keep them on any device.
   Google TV until the app runs again.
 - **Scripted remote presses:** take a screenshot before every OK. An OK once landed on the console's tile and
   switched the input. Never press OK on "Close apps" or "Clear cache" in a test.
-- **At the very end**, with the owner's yes: switch Network and USB debugging off, revoke ADB authorisations,
+- **At the very end**, with the user's yes: switch Network and USB debugging off, revoke ADB authorisations,
   and check from the computer that port 5555 no longer answers (`adb connect <ip>:5555` must fail).
-- Not without the owner choosing it: ad-blocking DNS or any other extra.
+- Not without the user choosing it: ad-blocking DNS or any other extra.
 
 ## Working on the device
 - Use ADB over the network: `adb connect <ip>:5555`, then `adb -s <ip>:5555 shell "<command>"`. Screenshots:
@@ -74,4 +77,4 @@ These kept the projector working through 11 sessions. Keep them on any device.
 - Performance rules that mattered here: never parse SVG or ask Android anything inside `onDraw`; hide views
   that a full-screen panel covers; free bitmaps you will not draw again; every animation needs a second
   "settle" path that does not rely on its end action.
-- Code comments: short, plain English, why rather than what; owner decisions with their date.
+- Code comments: short, plain English, why rather than what; design decisions with their date.
