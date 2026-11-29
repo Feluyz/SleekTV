@@ -44,7 +44,7 @@ Google TV on Android 12 (SDK 31), firmware 00.00.00.166 (2026). Your device will
 - Every HDMI port reports `INPUT_STATE_CONNECTED_STANDBY`, empty or not; only a device that is on reports
   `INPUT_STATE_CONNECTED`. A device on the port is known when HDMI-CEC lists it as a child input
   (`TvInputInfo.getParentId()`, e.g. the PS5 as `HDMI100004` under HDMI 1).
-- The owner's own input names come from `TvInputInfo.loadCustomLabel()` (the PS5 is named "PS5" on HDMI 1).
+- Your own input names come from `TvInputInfo.loadCustomLabel()` (the PS5 is named "PS5" on HDMI 1).
 - Opening an input: `ACTION_VIEW` with `TvContract.buildChannelUriForPassthroughInput(id)`.
 
 ## Fonts

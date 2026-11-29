@@ -2,7 +2,7 @@
 
 Device: Valerion StreamMaster Plus 2 (model `VisionMaster`, Hisense board `hengshan` / `his9618`, MediaTek
 mt5896), Google TV, Android 12, firmware 00.00.00.166. Every package on it was looked at, what it does and
-whether anything the owner uses depends on it, before this list was made.
+whether anything in use depends on it, before this list was made.
 
 **How:** every package was **disabled** with `pm disable-user --user 0 <package>`, in the batches below, never
 uninstalled. Before each batch: is it installed, is it enabled, what is it. After each batch the device was
@@ -41,7 +41,7 @@ Disabled only; none of them was ever opened (opening a factory or store mode app
 | `com.vt.tv.interactive` | US ATSC broadcast interactivity |
 | `com.vt.tv.calmanconnector` | Calman professional calibration connector |
 
-## Batch 4: not used here (the owner's choice)
+## Batch 4: not used on this projector
 | Package | What it is |
 |---|---|
 | `com.vt.alexa` | HiAlexa voice assistant |

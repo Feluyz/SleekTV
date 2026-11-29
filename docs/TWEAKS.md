@@ -59,7 +59,7 @@ settings put secure screensaver_components app.valerion.home/.HomeDream
 ```
 Undo (Google's Ambient mode): `settings put secure screensaver_components com.google.android.apps.tv.dreamx/.service.Backdrop`.
 
-## 7. Private DNS: AdGuard (the owner chose it)
+## 7. Private DNS: AdGuard (optional)
 Blocks ad and tracking hosts for the whole device.
 ```sh
 settings put global private_dns_mode hostname
@@ -84,11 +84,11 @@ so either can replace the other with `pm install -r`.
   `com.google.android.apps.tv.launcherx/.home.HomeActivity`.
 
 ## Not changed by us (but seen)
-Animation scales went to 0 / 0 / 0.5 after the owner used Device Assistant's Turbo mode once (the backup had
+Animation scales went to 0 / 0 / 0.5 after Device Assistant's Turbo mode was used once (the backup had
 1.0 / 1.0 / 0.6). Put back with `settings put global window_animation_scale 1.0` (and
 `transition_animation_scale`, `animator_duration_scale`) if wanted.
 
-## Still to do at the very end (owner's decision)
-The owner's own privacy toggles in Settings, then Developer options: Network debugging and USB debugging off,
+## At the very end
+Your own privacy toggles in Settings, then Developer options: Network debugging and USB debugging off,
 "Revoke USB debugging authorisations", and a check from the computer that port 5555 is closed
 (`adb connect <ip>:5555` must fail).
