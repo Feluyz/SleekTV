@@ -1,0 +1,18 @@
+# build output and local machine files
+android/.gradle/
+android/build/
+android/app/build/
+android/app/out/
+android/local.properties
+android/gradle-test.log
+*.apk
+*.aab
+*.keystore
+*.jks
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# picture-test output (the tests copy their pictures here)
+build/

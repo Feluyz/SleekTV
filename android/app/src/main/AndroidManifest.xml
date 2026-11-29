@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <!-- the weather (Open-Meteo) -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- the Home button watcher switches itself back on (granted once over ADB: pm grant ... WRITE_SECURE_SETTINGS) -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" tools:ignore="ProtectedPermissions" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- see every app with a launcher entry (Android 11+ hides them otherwise), and Device Assistant -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <!-- Settings' own words for Close apps / Clear cache (HomeClean) -->
+        <package android:name="com.android.tv.settings" />
+        <!-- the setup check after a system update (NSetup): the apps switched off in chats 1-7 -->
+        <package android:name="android.autoinstalls.config.google.gtvpai" />
+        <package android:name="com.android.printspooler" />
+        <package android:name="com.android.providers.calendar" />
+        <package android:name="com.android.providers.contacts" />
+        <package android:name="com.google.android.feedback" />
+        <package android:name="com.google.android.marvin.talkback" />
+        <package android:name="com.google.android.partnersetup" />
+        <package android:name="com.google.android.play.games" />
+        <package android:name="com.google.android.syncadapters.calendar" />
+        <package android:name="com.vt.alexa" />
+        <package android:name="com.vt.factory" />
+        <package android:name="com.vt.fte" />
+        <package android:name="com.vt.hishow" />
+        <package android:name="com.vt.storemode" />
+        <package android:name="com.vt.tv.b2b" />
+        <package android:name="com.vt.tv.calmanconnector" />
+        <package android:name="com.vt.tv.dlna" />
+        <package android:name="com.vt.tv.evservice" />
+        <package android:name="com.vt.tv.interactive" />
+        <package android:name="com.vt.tv.mediacenter" />
+        <package android:name="com.vt.tv.singlelisten" />
+        <package android:name="tv.mopa.ginga" />
+        <package android:name="com.vt.tv.protector" />
+        <package android:name="com.google.android.apps.tv.launcherx" />
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/icon"
+        android:banner="@drawable/banner"
+        android:theme="@style/Home"
+        android:allowBackup="false"
+        android:supportsRtl="false">
+
+        <!-- Home (NativeHome.java): the watcher and HomeEntry open it as a HOME activity. Google TV stays the
+             system's default Home (higher priority). The old web Home that lived beside it is in old-home-archive
+             since 2026-11-25. -->
+        <activity
+            android:name=".NativeHome"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity="app.valerion.home.native"
+            android:stateNotNeeded="true"
+            android:clearTaskOnLaunch="true"
+            android:excludeFromRecents="true"
+            android:resizeableActivity="false"
+            android:screenOrientation="landscape"
+            android:configChanges="keyboard|keyboardHidden|navigation|orientation|screenSize|screenLayout|smallestScreenSize|uiMode|density|fontScale|locale">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- Opens the one Home above as Home (HomeEntry.java; ADB and HomeSwitch). NOT in Google TV's app row since
+             2026-11-10: Device Assistant's memory cleaner force-stops only apps with an app-row icon, so without one
+             it leaves this Home (and its Home button watcher) alone. Back in the row: put the MAIN + LAUNCHER +
+             LEANBACK_LAUNCHER intent-filter back here. -->
+        <activity
+            android:name=".HomeEntry"
+            android:exported="true"
+            android:theme="@android:style/Theme.NoDisplay"
+            android:excludeFromRecents="true"
+            android:noHistory="true" />
+
+        <!-- the Home button: brings this Home forward when Google TV's home screen comes up (HomeWatch.java) -->
+        <service
+            android:name=".HomeWatch"
+            android:exported="true"
+            android:label="@string/watch_name"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data android:name="android.accessibilityservice" android:resource="@xml/home_watch" />
+        </service>
+
+        <!-- power-on and app update: the watcher back on if it was dropped (HomeBoot.java). Not exported: Android's
+             own broadcasts still arrive, other apps cannot set it off -->
+        <receiver android:name=".HomeBoot" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- the Home button mode (HomeSwitch.java: homeButton follow|direct|off). Exported so ADB can reach
+             it, but only for senders holding DUMP (the shell and the system): no other app can switch Home -->
+        <receiver android:name=".HomeSwitch" android:exported="true" android:permission="android.permission.DUMP" />
+
+        <!-- the screensaver: the same scene and clock, dark (Settings > Screen saver) -->
+        <!-- Now playing (NowPlaying): reads only media sessions; allowed once over ADB (cmd notification allow_listener) -->
+        <service
+            android:name=".NowPlaying"
+            android:exported="true"
+            android:label="Now playing"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+        <service
+            android:name=".HomeDream"
+            android:exported="true"
+            android:label="@string/dream_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

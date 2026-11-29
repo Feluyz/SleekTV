@@ -1,0 +1,43 @@
+plugins {
+    id "com.android.application"
+    id "app.cash.paparazzi"
+}
+
+android {
+    namespace "app.valerion.home"
+    compileSdk 34
+    defaultConfig {
+        applicationId "app.valerion.home"
+        minSdk 26
+        targetSdk 34
+        versionCode 1   // stays 1: every backup APK is 1, so `pm install -r` can always go back (a lower code is refused)
+        versionName "1.0"   // the final build (2026-11-25): release, not debuggable
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.debug   // a private app for one projector: the debug key is fine
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets { main { assets.srcDirs = ["$buildDir/generated/homeweb"] } }
+}
+
+// Only what Home opens, copied in at build time from ../web (2026-11-25: the web page and the dock Home's pictures
+// went to old-home-archive): Home's pictures (NScene.LIST: photo, glass, and the 4K photo) and the PlayStation mark.
+// A new picture needs its id here too.
+def homeScenes = ["greenforest", "darkpeak", "snowpeak"]
+def copyWeb = tasks.register("copyHomeWeb", Sync) {
+    from("$rootDir/../web") {
+        include "assets/playstation-logo.svg"
+        homeScenes.each { id ->
+            include "scenes/scene-${id}.jpg", "scenes/scene-${id}-glass.jpg"
+            include "scenes/scene-${id}@2x.jpg"   // a 4K screen (wm size 3840x2160)
+        }
+    }
+    into "$buildDir/generated/homeweb/web"
+}
+tasks.named("preBuild") { dependsOn copyWeb }
