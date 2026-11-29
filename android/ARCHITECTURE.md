@@ -20,7 +20,7 @@ sources are in `old-home-archive/`, with a guide.)
 | `NScene`, `NUi`, `NViews`, `NSvg`, `NSound` | Pictures (scene photo + frosted glass), sizes (mockup CSS px -> screen), view helpers, SVG icons, UI sounds. |
 | `HomeBridge` | Android lookups: apps, inputs (TvInputManager), launching, Settings pages, saved order, the start picture. |
 | `NCommon` | What the parts share: the `Host` calls, `Input`, `Weather`, time/date/weather words, the banner card and the glass all notices use (`glass`, `frostOf`), timings. |
-| `NData` | The apps: all of them (All apps) and the owner's list in order. |
+| `NData` | The apps: all of them (All apps) and the ones on Home, in order. |
 | `HomeClean` | Settings > Close apps / Clear cache, run by the watcher in Android's own Settings pages. |
 | `NSetup` | After a system update only: checks the setup (watcher, screensaver, DNS) and puts back what Home may set. |
 | `HomeDream` | The screensaver: Home's lights-down look (picture, shade, veil, NClock with Home's last weather). |
@@ -34,7 +34,7 @@ sources are in `old-home-archive/`, with a guide.)
 | Weather line hidden | reading older than 3 h | `checkTime` |
 | Warning word | up at the alert's own start (one read before it begins waits), gone at its end, even if the feed cannot be read | `Warnings.Alert.active`, `checkTime`, `showAlert` |
 | Now playing progress | redrawn every 1 s while music plays | `NList.nowTick` |
-| Lights down | 45 s without a key (not while a menu/screen is open); the weather line goes grey too (owner); first key only brings things back | `NList.idle`, `NList.wxLook` |
+| Lights down | 45 s without a key (not while a menu/screen is open); the weather line goes grey too; first key only brings things back | `NList.idle`, `NList.wxLook` |
 | Open an app | name lights, picture leans in 380 ms, then the app; Home back after 4 s if nothing opened, at once if Android says it cannot open (`openFailed`) | `NList.launch` |
 | PS5 notice | input goes to CONNECTED and stays 2 s; notice 12 s | `NativeHome.inputOn` |
 | Inputs screen dots | follow input changes while open (0.5 s after a change) | `NativeHome.inputsChanged` |

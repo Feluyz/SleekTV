@@ -19,11 +19,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Settings, Inputs and All apps of the list Home as a whole screen (owner's pick "C", chat 9, 2026-11-24; mockup
+ * Settings, Inputs and All apps of the list Home as a whole screen (pick "C", 2026-11-24; mockup
  * home-launcher/build/design-2026-11-24/panels.html?v=C): the picture goes frosted and darker, Home steps back, a big
  * quiet title, then the rows as names with the same rail as Home (the chosen row steps right, a short bright piece
- * lights on the rail); no grey note beside it (owner 2026-11-25). Inputs show a dot: green = the device is on,
- * red = a device is there but off (owner: "green/red bubble like before"); nothing known on a port = no dot. All apps marks the ones on Home with a soft
+ * lights on the rail); no grey note beside it (2026-11-25). Inputs show a dot: green = the device is on,
+ * red = a device is there but off ("green/red bubble like before"); nothing known on a port = no dot. All apps marks the ones on Home with a soft
  * tick. A long list scrolls so the chosen row stays on screen. Numbers are the mockup's CSS px (1920 x 1080).
  */
 final class NStage extends View {

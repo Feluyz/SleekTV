@@ -14,7 +14,7 @@ import java.util.Date;
 import java.util.Locale;
 
 /**
- * Weather warnings for home (owner 2026-11-24: "a warning sign as Apple Weather has"): Estonia's official warnings
+ * Weather warnings for home (2026-11-24: "a warning sign as Apple Weather has"): Estonia's official warnings
  * as MeteoAlarm publishes them (EUMETNET; the Estonian Environment Agency's warnings), every 30 minutes with the
  * weather. Only warnings in force now, whose area holds home's point (so not the sea areas), as one word. Net thread.
  */

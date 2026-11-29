@@ -15,8 +15,8 @@ import android.util.Log;
 import java.util.List;
 
 /**
- * Now playing on Home (owner 2026-11-24, variant 2: bottom right). Android shares other apps' media sessions only
- * with a notification listener the owner allowed: this service, switched on once over ADB
+ * Now playing on Home (2026-11-24, variant 2: bottom right). Android shares other apps' media sessions only
+ * with a notification listener the user allowed: this service, switched on once over ADB
  * (`cmd notification allow_listener app.valerion.home/app.valerion.home.NowPlaying`, docs/TWEAKS.md).
  * It reads no notifications; it only gives NativeHome the playing session's title, artist, cover and position.
  */
@@ -43,7 +43,7 @@ public class NowPlaying extends NotificationListenerService {
 
     /**
      * Watches the active media sessions from Home's own process (allowed once this listener is enabled), calling
-     * back on the main thread. Returns null when the owner has not allowed it.
+     * back on the main thread. Returns null when the user has not allowed it.
      */
     static Watch watch(Context c, Listener l) {
         try { return new Watch(c, l); }

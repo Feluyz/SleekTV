@@ -13,7 +13,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 /**
- * The weather screen and Home's weather line in made-up weather (owner 2026-11-25: "try different situations as a
+ * The weather screen and Home's weather line in made-up weather (2026-11-25: "try different situations as a
  * demo, so that all the data fits together; make test data"): a storm, a deep frost, a heat wave, snow at a low
  * chance, fog, and a reply with nothing in it. Built from the saved Tallinn reply with values changed, so the screen
  * reads them exactly as it reads Open-Meteo. Pictures: native-wxdemo-*.png. bash tools/test/paparazzi.sh WeatherDemoShots

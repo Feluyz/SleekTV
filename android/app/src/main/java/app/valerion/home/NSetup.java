@@ -10,7 +10,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * After a system update (NativeHome.setupAfterUpdate; owner 2026-11-24: "puts our tweaks back if an update breaks
+ * After a system update (NativeHome.setupAfterUpdate; 2026-11-24: "puts our tweaks back if an update breaks
  * something", later "no button needed then"). Checks what chats 1-7 set on the projector (docs/TWEAKS.md) and puts back what this app may
  * write itself (it holds WRITE_SECURE_SETTINGS): the Home watcher, the screensaver, AdGuard's Private DNS. Apps that
  * came back on are only reported: disabling stays a job for the computer (adb, docs/DEBLOAT.md, project rule).
@@ -19,7 +19,7 @@ import java.util.List;
 final class NSetup {
     private static final String TAG = "ValerionHome";
 
-    /** The debloat batches 1-5 (docs/DEBLOAT.md), less Google Assistant (owner: it stays on). */
+    /** The debloat batches 1-5 (docs/DEBLOAT.md), less Google Assistant (it stays on). */
     static final String[] OFF = {
         "android.autoinstalls.config.google.gtvpai", "com.android.printspooler", "com.android.providers.calendar",
         "com.android.providers.contacts", "com.google.android.feedback", "com.google.android.marvin.talkback",

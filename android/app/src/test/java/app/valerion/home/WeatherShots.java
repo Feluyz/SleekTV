@@ -14,7 +14,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 
 /**
- * The weather screen (owner's F1 with Apple Weather's details, 2026-11-24) drawn from the real replies saved that
+ * The weather screen (F1 with Apple Weather's details, 2026-11-24) drawn from the real replies saved that
  * evening (src/test/resources), to compare with home-launcher/build/design-2026-11-24/panels/wx-full.png and wx-H.png.
  * Run: bash tools/test/paparazzi.sh WeatherShots
  */
@@ -86,7 +86,7 @@ public class WeatherShots {
         assertEquals(false, Warnings.Alert.NONE.active(before));
     }
 
-    /** 2026-11-25 10:30: no day at 50 %, light snow from Monday: a chance, not "no rain" (owner). */
+    /** 2026-11-25 10:30: no day at 50 %, light snow from Monday: a chance, not "no rain" . */
     @Test public void rainNote() throws Exception {
         Forecast f = Forecast.parse(res("forecast-tallinn-day.json"), null, NOW + 16 * 3600_000L);
         assertNotNull(f);
@@ -126,7 +126,7 @@ public class WeatherShots {
         NList h = home(c, new Recording(), tonight());
         h.arrow(KeyEvent.KEYCODE_DPAD_UP, false);
         shot(h, "line-focus");
-        h.dim();                                     // lights down: the line goes grey like the date (owner 2026-11-25)
+        h.dim();                                     // lights down: the line goes grey like the date (2026-11-25)
         shot(h, "line-lightsdown");
         h.arrow(KeyEvent.KEYCODE_DPAD_DOWN, false);  // the first key only brings the lights and the lit line back
         shot(h, "line-lightsup");

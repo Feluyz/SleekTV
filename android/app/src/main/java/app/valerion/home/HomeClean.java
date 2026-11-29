@@ -35,13 +35,13 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * Settings > Close apps and Clear cache (owner 2026-11-10: "close every open app, also YouTube, also apps I install
+ * Settings > Close apps and Clear cache (2026-11-10: "close every open app, also YouTube, also apps I install
  * later"). On this board an ordinary app cannot do either itself: ActivityManagerService.killBackgroundProcesses
  * kills only the caller's own package (read from the projector's services.jar), clearing other apps' caches is a
  * system permission, and Device Assistant's cleaners skip the preinstalled apps (YouTube, Netflix...) while they
  * force-stop this Home. So, as Cleanify and TDUK App Killer do, the Home button watcher (an accessibility service)
  * opens each app's page in Android's Settings and presses its "Force stop" or "Clear cache" row and then the confirm
- * page's OK, all behind a picture of Home with a small progress card (owner: "a small progress bar, then a final
+ * page's OK, all behind a picture of Home with a small progress card ("a small progress bar, then a final
  * confirm").
  *
  * Safety: it presses only that one row, found by Settings' own words, on the page of the app it opened (the page
@@ -69,7 +69,7 @@ final class HomeClean {
         Result(int kind, int count, long bytes, boolean stopped, String freed) {
             this.kind = kind; this.count = count; this.bytes = bytes; this.stopped = stopped; this.freed = freed;
         }
-        // the last words with a check mark (owner: "a final confirm"); a stop or nothing to do keeps the tile's icon
+        // the last words with a check mark ("a final confirm"); a stop or nothing to do keeps the tile's icon
         String icon() { return count > 0 && !stopped ? NSvg.CHECK : HomeClean.icon(kind); }
 
         /** A run with nothing to go through (no app open, no cache to clear): the same words a run ends with. */
@@ -78,14 +78,14 @@ final class HomeClean {
             if (stopped) return "Stopped";
             if (kind == CACHE) return "Cache cleared";
             if (count == 0) return "No apps were open";
-            return count == 1 ? "1 App closed" : count + " Apps closed";   // "Apps" with a capital, as "Cache" (owner 2026-11-25)
+            return count == 1 ? "1 App closed" : count + " Apps closed";   // "Apps" with a capital, as "Cache" (2026-11-25)
         }
         String sub() {
             if (stopped) {
                 if (count == 0) return "Nothing was changed.";
                 return (count == 1 ? "1 App " : count + " Apps ") + (kind == CLOSE ? "closed first." : "cleared first.");
             }
-            // no filler line under a title that says it all (owner 2026-11-25: fewer grey words); the card shows the title alone
+            // no filler line under a title that says it all (2026-11-25: fewer grey words); the card shows the title alone
             if (kind == CLOSE) return "";
             if (bytes > 0) return freed + " freed";
             return count == 0 ? "" : (count == 1 ? "1 App cleared" : count + " Apps cleared");
@@ -113,7 +113,7 @@ final class HomeClean {
                 String p = ri.activityInfo.packageName;
                 if (!seen.add(p) || HomeBridge.keep(p)) continue;
                 ApplicationInfo ai = ri.activityInfo.applicationInfo;
-                // only apps installed or updated by the owner or the store (/data/app): the projector's own parts
+                // only apps installed or updated by the user or the store (/data/app): the projector's own parts
                 // live in /system_ext and have icons too (its sound system and network control were stopped once,
                 // 2026-11-10, before this rule)
                 if (ai.sourceDir == null || !ai.sourceDir.startsWith("/data/")) continue;
@@ -316,7 +316,7 @@ final class HomeClean {
     private final Runnable dropper = this::drop;
 
     /**
-     * Settings' own click sound on every button we press (owner 2026-11-24: "one sound at the end, not every step"):
+     * Settings' own click sound on every button we press (2026-11-24: "one sound at the end, not every step"):
      * the system's click sounds are off while a run lasts, then back as they were (Home plays one sound at the end).
      * A flag in prefs remembers that they are off, so HomeWatch puts them back even if the run never ended.
      */
@@ -508,7 +508,7 @@ final class HomeClean {
             if (frost != null) { frost.recycle(); frost = null; }
         }
 
-        /** The card's glass (owner 2026-11-25): a soft copy of the picture this window shows (Home's, or the start picture). */
+        /** The card's glass (2026-11-25): a soft copy of the picture this window shows (Home's, or the start picture). */
         private Bitmap frostBehind() {
             if (snap != null && !snap.isRecycled()) return NCommon.frostOf(snap);
             if (HomeWatch.picture == null) return null;

@@ -73,7 +73,7 @@ public class NativeHome extends Activity implements NCommon.Host {
         super.onCreate(state);
         final long t0 = SystemClock.uptimeMillis();
         // the Home button watcher back on if something dropped it (Device Assistant's app closer stops this app, and
-        // Android then takes a stopped app's watcher off its list: the owner could not get back to Home, 2026-11-09)
+        // Android then takes a stopped app's watcher off its list: the user could not get back to Home, 2026-11-09)
         HomeWatch.ensureOn(this);
         bridge = new HomeBridge(this);
         bridge.failed = why -> { if (home != null && !isDestroyed()) home.openFailed(why); };
@@ -83,7 +83,7 @@ public class NativeHome extends Activity implements NCommon.Host {
             int tour = getIntent().getIntExtra("sceneSeconds", 0);   // picture tour for tests: am start ... --ei sceneSeconds 15
             if (tour >= 5) sceneMs = tour * 1000L;
         }
-        // the power-on rises from black (owner's pick 2026-11-09): the window stays black until the picture and its
+        // the power-on rises from black (pick 2026-11-09): the window stays black until the picture and its
         // clock are drawn (~0.5 s), so no bare photo shows first. If drawing fails, the start photo after all.
         bridge.pickStart();   // prefs only: the photo itself is decoded on the worker, and only if drawing fails
         getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(0xFF000000));
@@ -132,7 +132,7 @@ public class NativeHome extends Activity implements NCommon.Host {
     }
 
     /**
-     * An app was installed, removed or switched on/off while Home lives (owner 2026-11-24: Spotify, installed with
+     * An app was installed, removed or switched on/off while Home lives (2026-11-24: Spotify, installed with
      * Home running, was missing from All apps until Home restarted). All apps is read again, a moment later so a
      * burst of changes (an update is removed + added) is read once.
      */
@@ -470,11 +470,11 @@ public class NativeHome extends Activity implements NCommon.Host {
         else if (home != null) home.setForecast(forecast, forecast == null && !weatherBusy);
     }
 
-    // ---------------- after a system update: the setup put back (owner 2026-11-24: "no button needed then") ----------------
+    // ---------------- after a system update: the setup put back (2026-11-24: "no button needed then") ----------------
 
     /**
      * Once after every system update (the build's fingerprint changed) the projector's setup is checked and what Home
-     * may set itself is put back (NSetup). Only then: at every start it would undo the owner's own later changes.
+     * may set itself is put back (NSetup). Only then: at every start it would undo your own later changes.
      */
     private void setupAfterUpdate() {
         if (isDestroyed()) return;
@@ -489,7 +489,7 @@ public class NativeHome extends Activity implements NCommon.Host {
         });
     }
 
-    // ---------------- a console coming on: "PS5 Powered On" (owner 2026-11-24) ----------------
+    // ---------------- a console coming on: "PS5 Powered On" (2026-11-24) ----------------
 
     private android.media.tv.TvInputManager.TvInputCallback inputCb;
     private final java.util.Map<String, Integer> inputState = new java.util.HashMap<>();
@@ -620,7 +620,7 @@ public class NativeHome extends Activity implements NCommon.Host {
         decor.getViewTreeObserver().registerFrameCommitCallback(HomeWatch::homeShown);
         decor.invalidate();
         hideBars();
-        HomeWatch.endPass();   // back on our Home: a Settings > Google TV pass is over, however the owner came back
+        HomeWatch.endPass();   // back on our Home: a Settings > Google TV pass is over, however the user came back
         if (home != null) home.resume();
         if (cleanBack) { cleanBack = false; if (home != null) home.cleanBack(HomeClean.takeResult()); }
     }

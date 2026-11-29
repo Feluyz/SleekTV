@@ -27,7 +27,7 @@ final class NScene {
     }
 
     /**
-     * Home's pictures (owner 2026-11-25: sharp, calm and dark, no fog; green liked, dark blue boring; picked green 9,
+     * Home's pictures (2026-11-25: sharp, calm and dark, no fog; green liked, dark blue boring; picked green 9,
      * earlier 1 and 8 = photos-src zd/ze/zf): tools/make-calm-scene.py, the calm look baked in. A new id goes into
      * build.gradle's homeScenes too.
      */

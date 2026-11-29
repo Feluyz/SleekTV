@@ -3,7 +3,7 @@ package app.valerion.home;
 import java.util.List;
 
 /**
- * What NativeHome asks of its screen (NList, the list Home, owner 2026-11-24). Kept as an interface so the picture
+ * What NativeHome asks of its screen (NList, the list Home, 2026-11-24). Kept as an interface so the picture
  * tests and NativeHome only see these calls.
  */
 interface NScreen {

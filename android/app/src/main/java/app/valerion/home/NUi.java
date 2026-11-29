@@ -44,7 +44,7 @@ final class NUi {
 
     /**
      * Android's animator duration scale (Settings > Developer options; Turbo mode set it to 0.5 on the projector).
-     * The web Home's CSS times ignore it; the native one divides by it so every move takes the time the owner
+     * The web Home's CSS times ignore it; the native one divides by it so every move takes the time the user
      * tuned in the web Home (focus 260 ms, "medium and smooth"), not half of it.
      */
     static float animScale = 1f;
@@ -169,7 +169,7 @@ final class NUi {
 
     /** The round-capped line of the SVG icons: `width` in the icon's 24-unit box, drawn `size` px big. */
     /** Line icons' thickness, all at once (1 = as designed). */
-    static final float strokeScale = 1.25f;   // owner chose C, 2026-11-25: stronger lines show fewer pixel steps
+    static final float strokeScale = 1.25f;   // 2026-11-25 ("C"): stronger lines show fewer pixel steps
 
     static Paint stroke(float size, int colour, float width) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);

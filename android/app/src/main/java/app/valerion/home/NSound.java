@@ -12,7 +12,7 @@ import java.util.concurrent.Executors;
 
 /**
  * The web Home's soft interface sounds (web/sounds.js), made the same way: low sine thumps whose pitch falls fast,
- * a soft swell when an app opens, all through a gentle 500 Hz low-pass. No sound files. The owner chose these in
+ * a soft swell when an app opens, all through a gentle 500 Hz low-pass. No sound files. The user chose these in
  * the web Home (2026-11-05: "thumps, not ticks") and asked for the same here (2026-11-10). Quieter at night.
  *
  * Each sound is made once (on its own thread, at start) into a short static AudioTrack; playing one is a restart

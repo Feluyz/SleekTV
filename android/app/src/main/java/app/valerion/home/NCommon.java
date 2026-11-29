@@ -70,7 +70,7 @@ final class NCommon {
 
     static final long IDLE_MS = 45_000;             // then the lights go down
     static final float DIM = 0.38f;                 // black this strong over the picture when they are down (and the screensaver)
-    static final long REPEAT_MS = 360;              // a held arrow: one step this often (owner 2026-11-24)
+    static final long REPEAT_MS = 360;              // a held arrow: one step this often (2026-11-24)
 
     /** web/app.js wxWords: Open-Meteo's WMO codes in words, and the icon. */
     static String[] words(int c) {
@@ -121,7 +121,7 @@ final class NCommon {
         float pad = ui.rem(B_PAD), is = ui.rem(B_ICON), gap = ui.rem(B_GAP);
         float th = t.normalHeight(), lh = sub == null || sub.isEmpty() ? 0 : l.normalHeight();   // no sub: the title alone, centred
         glass(ui, c, box, frost, sx, sy, ui.rem(2.5f), ui.rem(1));
-        // the symbol alone, no disc behind it (owner 2026-11-25: "remove the grey box behind the checkmark")
+        // the symbol alone, no disc behind it (2026-11-25: "remove the grey box behind the checkmark")
         float cx = box.left + pad + is / 2f, cy = box.centerY(), gs = is * 0.72f;
         c.drawPath(NSvg.icon(icon, 24, gs, cx - gs / 2f, cy - gs / 2f), NUi.stroke(gs, NUi.TEXT, 1.7f));
         float x = box.left + pad + is + gap, block = th + lh + (bar ? ui.rem(B_BAR_GAP) + ui.rem(B_BAR) : 0);
@@ -130,9 +130,9 @@ final class NCommon {
         l.draw(c, sub, x, l.baseline(ty + th, lh));
     }
 
-    // Glass for Home's notices (owner 2026-11-25: "glass effect, not a solid colour; it does not fit"): the blurred
+    // Glass for Home's notices (2026-11-25: "glass effect, not a solid colour; it does not fit"): the blurred
     // picture behind the box shows through, a little darker so white words read on any picture, with a light edge.
-    // Shape: the owner's pick "1" of seven (design-2026-11-25/glass-styles*.jpg; "squarer, with some design"): small
+    // Shape: the pick "1" of seven (design-2026-11-25/glass-styles*.jpg; "squarer, with some design"): small
     // corners and the rail's lit piece at the left edge, as beside the chosen app on Home.
     static final float GLASS_SAT = 1.25f, GLASS_SHADE = 0.30f, GLASS_SHEEN = 0.10f, GLASS_EDGE = 0.20f;
 

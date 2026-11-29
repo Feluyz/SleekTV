@@ -20,8 +20,8 @@ import java.util.concurrent.Executors;
 
 /**
  * The screensaver (Settings > Screen saver): Home as it looks with the lights down, without the list. Home's pictures,
- * its left shade and the dark veil, and the same clock, date and weather line (NClock) at the same place (owner
- * 2026-11-25: it still drew the old dock Home's clock). The picture is drawn once; a minute only redraws the clock.
+ * its left shade and the dark veil, and the same clock, date and weather line (NClock) at the same place (2026-11-25:
+ * it still drew the old dock Home's clock). The picture is drawn once; a minute only redraws the clock.
  * The picture changes every 10 minutes with the same 2.4 s cross-fade. Any key wakes the projector as usual.
  */
 public class HomeDream extends DreamService {

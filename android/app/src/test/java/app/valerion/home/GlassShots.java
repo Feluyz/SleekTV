@@ -14,7 +14,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 /**
- * Home's notices as glass (owner 2026-11-25: "glass, not a solid colour"): the PS5 notice, the banner, the toast,
+ * Home's notices as glass (2026-11-25: "glass, not a solid colour"): the PS5 notice, the banner, the toast,
  * and Close apps' progress card over Home's picture, on each of the three pictures. bash tools/test/paparazzi.sh GlassShots
  */
 public class GlassShots {

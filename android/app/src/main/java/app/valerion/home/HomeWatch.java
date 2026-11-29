@@ -51,7 +51,7 @@ public class HomeWatch extends AccessibilityService {
     /**
      * How long to wait after Google TV's home appears before opening ours (the cover is up meanwhile). Google TV sends
      * its home window twice, ~150 ms apart; opening ours at the first one (0 ms, tried 2026-11-08) let Google TV come
-     * back on top and the owner saw it. 160 also leaves the profile picker (~70 ms later) alone.
+     * back on top and the user saw it. 160 also leaves the profile picker (~70 ms later) alone.
      */
     private static final long PICKER_WAIT_MS = 160;
 
@@ -61,7 +61,7 @@ public class HomeWatch extends AccessibilityService {
     static volatile boolean homeResumed;
 
     /**
-     * Settings > Google TV: the owner asked for Google TV's home, so the window watch leaves it alone until the next
+     * Settings > Google TV: the user asked for Google TV's home, so the window watch leaves it alone until the next
      * Home press ("direct": the key; "follow": the next time Google TV's home comes up after 3 s, e.g. back from an
      * app). elapsedRealtime when it began, 0 = no pass.
      */
@@ -406,7 +406,7 @@ public class HomeWatch extends AccessibilityService {
 
     private void openHome(boolean fromClean) {
         // CATEGORY_HOME: Android keeps our Home in its home task, above Google TV's, which shows no Google TV in
-        // between (a LAUNCHER start, tried 2026-11-08, put it in an app task and the owner saw Google TV again).
+        // between (a LAUNCHER start, tried 2026-11-08, put it in an app task and the user saw Google TV again).
         // Every other start goes through HomeEntry with the same category, so there is only ever one Home.
         Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setClass(this, NativeHome.class)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);

@@ -17,7 +17,7 @@ import android.view.View;
 
 /**
  * The clock, the date and the weather line (mockup .ck.c3.c4: left 112, top 72), for Home (NList) and the screensaver
- * (HomeDream, since 2026-11-25: it drew the old dock clock until the owner saw it). It sits at the screen's top left.
+ * (HomeDream, since 2026-11-25: it drew the old dock clock until the user saw it). It sits at the screen's top left.
  */
 final class NClock extends View {
     private static final int INK = 0xFFF5F6F3, AMBER = 0xFFF2B45A;
@@ -38,8 +38,8 @@ final class NClock extends View {
     NClock(Context c, NUi ui) {
         super(c);
         this.ui = ui;
-        tClock = c.getResources().getFont(R.font.onest_300);   // the clock keeps its own thin weight (owner's 3b)
-        t400 = c.getResources().getFont(R.font.onest_500);   // one step heavier, as NList's (owner's text "C")
+        tClock = c.getResources().getFont(R.font.onest_300);   // the clock keeps its own thin weight (3b)
+        t400 = c.getResources().getFont(R.font.onest_500);   // one step heavier, as NList's (text "C")
         t500 = c.getResources().getFont(R.font.onest_500);
         t600 = c.getResources().getFont(R.font.onest_600);
         setWillNotDraw(false);
@@ -80,7 +80,7 @@ final class NClock extends View {
         if (time.length() < 5) return;
         String hh = time.substring(0, 2), mm = time.substring(3, 5);
         float left = px(112), top = px(72);
-        // clock 3b (owner 2026-11-24: "11 11" with small raised minutes looked odd): hours | minutes, both 140 px
+        // clock 3b (2026-11-24: "11 11" with small raised minutes looked odd): hours | minutes, both 140 px
         // weight 300, glass; the minutes quieter (.62); between them a thin line the digits' height (mockup
         // clocks.html?s=b2): 1.5 px, white .7, a soft glow. Row box 140 tall at the top.
         for (Paint p : new Paint[] { glass, hi, drop }) { p.setTypeface(tClock); p.setTextSize(px(140)); p.setLetterSpacing(-1f / 140f); }

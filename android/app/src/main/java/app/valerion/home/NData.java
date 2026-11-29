@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-/** The apps for Home: every app and console (All apps) and the ones on Home's list in the owner's order. */
+/** The apps for Home: every app and console (All apps) and the ones on Home's list in the order. */
 final class NData {
     /** An app, or a console on an HDMI input (inputId; ps: the PlayStation mark in Inputs). */
     static final class App {
@@ -25,7 +25,7 @@ final class NData {
         "com.hgt.controller", "com.vt.laserpoweronassistant", "com.vt.tv.ai_sense", "com.vt.tv.laserprojectorui",
         "com.vt.tv.mobiledeviceconnectiontips", "com.vt.tv.protector", "com.vt.tv.tvcenter"));
 
-    // the first order before the owner arranged anything (2026-11-04)
+    // the first order before the user arranged anything (2026-11-04)
     static final String[] DOCK_ORDER = { "com.google.android.youtube.tv", "com.netflix.ninja", "com.disney.disneyplus",
         "com.amazon.amazonvideo.livingroom", "com.wbd.stream", "ee.telia.teliatv", "com.google.android.youtube.tvmusic",
         "com.hisense.odinbrowser", "com.spotify.tv.android", "input:hdmi2" };

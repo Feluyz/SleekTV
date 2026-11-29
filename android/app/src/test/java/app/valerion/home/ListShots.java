@@ -15,7 +15,7 @@ import org.junit.Rule;
 import org.junit.Test;
 
 /**
- * The new list Home (NList, owner 2026-11-24) drawn on this computer, to compare with the mockup
+ * The new list Home (NList, 2026-11-24) drawn on this computer, to compare with the mockup
  * (home-launcher/build/design-2026-11-24/v-final.jpg): bash tools/test/paparazzi.sh ListShots
  */
 public class ListShots {
@@ -101,7 +101,7 @@ public class ListShots {
         }
     }
 
-    /** Settings, Inputs and All apps as a whole screen (owner's "C", chat 9; mockup panels.html?v=C). */
+    /** Settings, Inputs and All apps as a whole screen ("C"; mockup panels.html?v=C). */
     @Test public void panels() throws Exception {
         Context c = paparazzi.getContext();
         NList h = screen(c, "greenforest", 8, new RealInputs(false));
@@ -198,7 +198,7 @@ public class ListShots {
         org.junit.Assert.assertEquals(9, saved.get(0).size());
     }
 
-    /** The list Home's own calm pictures (owner's picks 2026-11-24). */
+    /** The list Home's own calm pictures (picks 2026-11-24). */
     @Test public void pictures() throws Exception {
         Context c = paparazzi.getContext();
         for (NScene.Spec x : NScene.LIST) {

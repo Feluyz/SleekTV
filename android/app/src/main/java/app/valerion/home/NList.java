@@ -26,7 +26,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The new Home (owner 2026-11-24, home-launcher/build/review-2026-11-24/BUILD.md; mockup design-2026-11-24/l3x.html
+ * The new Home (2026-11-24, home-launcher/build/review-2026-11-24/BUILD.md; mockup design-2026-11-24/l3x.html
  * ?fx=rail&ck=c4&fav=6&np=2&warn=1&font=Onest = v-final.jpg): the picture clean and whole; on the left the clock (big
  * hours, small raised minutes, glass: the picture shows through), the date, the weather with a warning sign; under it
  * the apps as a list of names with a rail (the chosen name steps right); Inputs and Settings pinned at the bottom;
@@ -37,7 +37,7 @@ import java.util.List;
  * animation has a settle path that does not depend on its end action (hidden, resume, endBoot, settleScene).
  */
 final class NList extends NViews.Abs implements NScreen {
-    static final int MAX = 9;                       // owner: as many as they put on Home, at most 9
+    static final int MAX = 9;                       // as many as they put on Home, at most 9
     static final long IDLE_MS = NCommon.IDLE_MS;
     static final float DIM = NCommon.DIM;
     private static final int INK = 0xFFF5F6F3;
@@ -55,12 +55,12 @@ final class NList extends NViews.Abs implements NScreen {
     private NViews.Layer shade, dimmer, ctxShade;
     private NClock clock;
     private Menu menu;
-    private CtxView ctx;                      // the hold-OK menu beside the held app (owner 2026-11-24)
+    private CtxView ctx;                      // the hold-OK menu beside the held app (2026-11-24)
     private NowView now;
-    private NViews.Pic toast, banner, notice;   // no Move hint pill: the arrows beside the name say it (owner 2026-11-25)
+    private NViews.Pic toast, banner, notice;   // no Move hint pill: the arrows beside the name say it (2026-11-25)
     private NScene scene;
-    private NStage stage;                     // Settings, Inputs, All apps: a whole screen (owner's "C", 2026-11-24)
-    private NForecast fcView;                 // the weather screen (owner's F1, 2026-11-24)
+    private NStage stage;                     // Settings, Inputs, All apps: a whole screen ("C", 2026-11-24)
+    private NForecast fcView;                 // the weather screen (F1, 2026-11-24)
     private Forecast forecastData;
     private boolean forecastFailed;
     private boolean wxOn;                     // the weather line has the focus (Up from the first app)
@@ -77,7 +77,7 @@ final class NList extends NViews.Abs implements NScreen {
         this.host = host;
         this.psSvg = psSvg;
         tClock = c.getResources().getFont(R.font.onest_300);
-        // the thin weights one step heavier (owner's text "C", 2026-11-25: fewer visible pixel steps on the 100-inch
+        // the thin weights one step heavier (text "C", 2026-11-25: fewer visible pixel steps on the 100-inch
         // screen): "300" is Onest 400, "400" is Onest 500; the clock keeps its own 300 (tClock)
         t300 = c.getResources().getFont(R.font.onest_400);
         t400 = c.getResources().getFont(R.font.onest_500);
@@ -255,7 +255,7 @@ final class NList extends NViews.Abs implements NScreen {
         appsReady();
     }
 
-    /** All apps (mockup panels.html?v=C&p=apps): one column A to Z (owner: never recent-first), a soft tick on Home. */
+    /** All apps (mockup panels.html?v=C&p=apps): one column A to Z (never recent-first), a soft tick on Home. */
     private List<NStage.Row> appRows() {
         java.util.Set<String> home = new java.util.HashSet<>();
         for (NData.App x : list) home.add(x.pkg);
@@ -267,7 +267,7 @@ final class NList extends NViews.Abs implements NScreen {
     }
 
     private NStage.Row appRow(NData.App a, boolean onHome) {
-        // no note beside the name (owner 2026-11-25: fewer grey words): the tick says "on Home"
+        // no note beside the name (2026-11-25: fewer grey words): the tick says "on Home"
         return new NStage.Row(null, false, a.label, NStage.DOT_NONE, onHome, a, () -> launch(a));
     }
 
@@ -378,7 +378,7 @@ final class NList extends NViews.Abs implements NScreen {
     static final String MOVE_V = "<path d=\"M12 4v16M8.5 7.5 12 4l3.5 3.5M8.5 16.5 12 20l3.5-3.5\"/>";
 
     /**
-     * Hold OK on an app (owner 2026-11-24, mockup panels.html?p=ctx&v=R without the note): beside the held name, its
+     * Hold OK on an app (2026-11-24, mockup panels.html?p=ctx&v=R without the note): beside the held name, its
      * choices stacked on a short rail of their own; the rest of Home steps back but stays in view.
      */
     private void openCtx() {
@@ -392,7 +392,7 @@ final class NList extends NViews.Abs implements NScreen {
         removeCallbacks(idle);
     }
 
-    /** OK on the weather line: the weather screen (owner's F1); fresh data asked for when the last is old. */
+    /** OK on the weather line: the weather screen (F1); fresh data asked for when the last is old. */
     private void openForecast() {
         hideNotice();
         if (scene != null) fcView.setPicture(scene.glass);
@@ -416,8 +416,8 @@ final class NList extends NViews.Abs implements NScreen {
     }
 
     /**
-     * The weather line's look follows its focus, but goes grey like the date while the lights are down (owner
-     * 2026-11-25, "Hall nagu pilt 2"); the first key brings the lights and the lit line back.
+     * The weather line's look follows its focus, but goes grey like the date while the lights are down (2026-11-25:
+     * "grey, like picture 2"); the first key brings the lights and the lit line back.
      */
     private void wxLook(long ms) {
         final float to = wxOn && !dimmed ? 1 : 0;
@@ -454,8 +454,8 @@ final class NList extends NViews.Abs implements NScreen {
     }
 
     /**
-     * Inputs as the projector names them (system label + the owner's own name, e.g. "PS5" on HDMI 1), by port number.
-     * Dot (owner 2026-11-24: green/red like before): green = the device is on; red = a device is there (named, or
+     * Inputs as the projector names them (system label + your own name, e.g. "PS5" on HDMI 1), by port number.
+     * Dot (2026-11-24: green/red like before): green = the device is on; red = a device is there (named, or
      * known over HDMI-CEC) but off; none = nothing known on that port.
      */
     private void openInputs() {
@@ -478,7 +478,7 @@ final class NList extends NViews.Abs implements NScreen {
             String icon = in.id.startsWith("hdmi") ? NSvg.HDMI : in.id.startsWith("usb") ? NSvg.USB : NSvg.INPUTS;
             boolean named = in.sub != null && !in.sub.isEmpty(), known = named || in.known;
             int dot = in.on ? NStage.DOT_ON : known ? NStage.DOT_OFF : NStage.DOT_NONE;
-            // the dot alone says on / off (owner 2026-11-25: "just a red or green bubble instead of the text")
+            // the dot alone says on / off (2026-11-25: "just a red or green bubble instead of the text")
             rows.add(new NStage.Row(icon, in.ps, named ? in.sub : in.label, dot, false, in,
                 () -> closeStage(true, () -> host.openInput(in.id))));
         }
@@ -584,7 +584,7 @@ final class NList extends NViews.Abs implements NScreen {
         if (r != null) { banner(r.icon(), r.title(), r.sub(), false); sound("open"); }
     }
 
-    /** The scene's frosted copy for glass notices (owner 2026-11-25), or null (no picture yet: the old solid look). */
+    /** The scene's frosted copy for glass notices (2026-11-25), or null (no picture yet: the old solid look). */
     private Bitmap frost() { return scene != null && scene.glass != null && !scene.glass.isRecycled() ? scene.glass : null; }
 
     private NViews.Drawn pill(String text, float size, float cx, float y) {
@@ -607,7 +607,7 @@ final class NList extends NViews.Abs implements NScreen {
         // not while a menu, a screen or Move has OK (2026-11-25 review: OK ending a move switched to the PS5)
         if (leaving || stage.isOpen() || ctx.isOpen() || fcView.isOpen() || moving) return;
         noticeInput = inputId;
-        final String title = name + " Powered On", sub = "Press OK to switch";   // the sub stays (owner 2026-11-25)
+        final String title = name + " Powered On", sub = "Press OK to switch";   // the sub stays (2026-11-25)
         final NUi.Line t = new NUi.Line(t600, px(28), 0, INK, NUi.INTER_ASC, NUi.INTER_DESC);
         final NUi.Line s = new NUi.Line(t400, px(21), 0, NUi.argb(REST, 245, 246, 243), NUi.INTER_ASC, NUi.INTER_DESC);
         final float logo = px(44), w = px(20) + logo + px(22) + Math.max(t.width(title), s.width(sub)) + px(34), h = px(100);
@@ -616,7 +616,7 @@ final class NList extends NViews.Abs implements NScreen {
         NViews.draw(nx, ny, w, h, NUi.margin(px(50), px(20)), (c, box) -> {
             NCommon.glass(ui, c, box, frost, nx, ny, px(50), px(20));
             RectF lb = new RectF(box.left + px(20), box.centerY() - logo / 2f, box.left + px(20) + logo, box.centerY() + logo / 2f);
-            if (psSvg != null && !psSvg.isEmpty()) {   // the white logo alone, no tile (owner 2026-11-25, pick "D")
+            if (psSvg != null && !psSvg.isEmpty()) {   // the white logo alone, no tile (2026-11-25, pick "D")
                 float lw = logo, lh = lw * 154.81912f / 200f;
                 Path pl = NSvg.icon(psSvg, 200f, lw, lb.centerX() - lw / 2f, lb.centerY() - lh / 2f);
                 pl.setFillType(Path.FillType.EVEN_ODD);
@@ -932,7 +932,7 @@ final class NList extends NViews.Abs implements NScreen {
                 else return false;
                 if (to < 0) return false;
             } else {        // the buttons
-                if (dy < 0) { focus(n, true); return true; }   // Up goes back to All apps (owner 2026-11-24: it did not)
+                if (dy < 0) { focus(n, true); return true; }   // Up goes back to All apps (2026-11-24: it did not)
                 if (dx != 0) to = s + dx;
                 else return false;
                 if (to < n + 1 || to > n + 2) return false;
@@ -1051,7 +1051,7 @@ final class NList extends NViews.Abs implements NScreen {
 
     // =====================================================================================================
     // The hold-OK menu (mockup panels.html?p=ctx&v=R): a short rail right of the held name, choices stacked on it,
-    // icon + word 26 px; the chosen one white, bolder, a step right, with the lit piece on its rail (no note: owner)
+    // icon + word 26 px; the chosen one white, bolder, a step right, with the lit piece on its rail (no note)
     // =====================================================================================================
 
     static final class CtxItem {

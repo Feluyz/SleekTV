@@ -13,7 +13,7 @@ import android.graphics.Typeface;
 import android.view.View;
 
 /**
- * The weather screen (owner 2026-11-24: F1 "with as much as Apple Weather shows"; mockup
+ * The weather screen (2026-11-24: F1 "with as much as Apple Weather shows"; mockup
  * home-launcher/build/design-2026-11-24/forecast.html = panels/wx-full.png). Whole screen over the frosted picture like
  * Settings: left the weather now, the warning, the next 12 hours and ten days (a low-high bar each, a dot for now);
  * right ten flat detail tiles. Read only: Back, Left or OK closes. The content is drawn once into a picture (it does

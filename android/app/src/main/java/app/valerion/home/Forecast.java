@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * The forecast screen's data (owner 2026-11-24: F1 "with as much as Apple Weather shows"; mockup
+ * The forecast screen's data (2026-11-24: F1 "with as much as Apple Weather shows"; mockup
  * home-launcher/build/design-2026-11-24/forecast.html): read from the same Open-Meteo reply as Home's weather line (one
  * request every 30 minutes, so Home and the forecast never disagree) and Open-Meteo's air-quality reply. Every value
  * may be missing (Open-Meteo sends null now and then): it is NaN here and the screen shows a dash for it.
@@ -214,7 +214,7 @@ final class Forecast {
 
     /**
      * The precipitation tile's note after "Today.": a day with a 50 % chance or more is "likely"; otherwise the first day
-     * with a rain or snow icon is a "chance" (owner 2026-11-25: "no rain" beside drizzle icons read wrong).
+     * with a rain or snow icon is a "chance" (2026-11-25: "no rain" beside drizzle icons read wrong).
      */
     static String nextRain(List<Day> days) {
         if (days.size() < 2) return null;   // no days ahead to speak of

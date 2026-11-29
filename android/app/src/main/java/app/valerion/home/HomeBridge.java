@@ -166,7 +166,7 @@ final class HomeBridge {
         return out;
     }
 
-    /** The list as the owner arranged it (JSON array of packages and "input:hdmiN"), or null before the first save. */
+    /** The list as the user arranged it (JSON array of packages and "input:hdmiN"), or null before the first save. */
     String savedDock() { return prefs().getString("dock", null); }
     void saveDock(String json) { prefs().edit().putString("dock", json).apply(); }
 
