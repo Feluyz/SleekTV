@@ -1,4 +1,4 @@
-"""A scene for the list Home (owner 2026-11-24): a sharp, calm picture with no cut-out (the clock stands in front).
+"""A scene for the list Home (2026-11-24): a sharp, calm picture with no cut-out (the clock stands in front).
     python tools/make-calm-scene.py PHOTO ID [TOP]      (needs numpy and Pillow)
 PHOTO: a 3840 px source; TOP (0..1, default 0.5): which part of a taller photo the 16:9 crop keeps.
 Writes web/scenes/scene-ID.jpg (1920), @2x (3840), -glass (dock/menus/clock glass), -frost, -frostd, and empty
