@@ -1,91 +1,112 @@
 # SleekTV
 
-A calm, dark home screen for a Google TV projector, built for one real device: a **Valerion StreamMaster
-Plus 2** (Google TV 12 / Android 12, made by Hisense). The stock Google TV home stays installed, but the
-remote's Home button now opens this one. The projector was also debloated (22 packages switched off,
-nothing uninstalled) and a few system settings were changed.
+**A calm, dark home screen for Valerion projectors with Google TV.** It replaces what you see when you press
+Home: no rows of ads and recommendations, just a quiet full-screen photo, a big clock, the weather, and your
+apps as a short list. Everything else on the projector keeps working: Google TV, the streaming apps, the
+remote's app buttons, picture and laser settings.
 
-*Eesti keeles: [README.et.md](README.et.md).*
-
-![Home](docs/screens/home.jpg)
-
-**This is one person's setup, not a product.** It was built step by step with Claude Code for one
-projector, one room and one owner's taste. It works there. On another device some things will need to be
-redone: package names, the inputs, the weather place, maybe the Home button trick. The documents below say
-what was done and why, so that you (or your coding assistant) can do the same on your own TV or projector.
-
-> **Use at your own risk.** Changing a TV's system packages and settings over ADB can break things. Read
-> [DISCLAIMER.md](DISCLAIMER.md) first. Not affiliated with Valerion, Hisense, Google or Sony.
-
-## What it looks like
+![SleekTV on the wall](docs/screens/home.jpg)
 
 | | |
 |---|---|
-| ![Weather line](docs/screens/weather-line.jpg) Up from the first app: the weather line | ![Forecast](docs/screens/forecast.jpg) OK: the forecast (Open-Meteo, MeteoAlarm warnings) |
-| ![Now playing](docs/screens/now-playing.jpg) Music playing: cover, title, progress | ![Hold OK](docs/screens/hold-menu.jpg) Hold OK on an app: Move, Remove, App info |
-| ![All apps](docs/screens/all-apps.jpg) All apps, A to Z; a tick marks the ones on Home | ![Inputs](docs/screens/inputs.jpg) Inputs: green dot = the device is on, red = off |
-| ![Settings](docs/screens/settings.jpg) Settings: Close apps, Clear cache, Google TV, All settings | ![Notices](docs/screens/notices.jpg) Glass notices: "PS5 Powered On", cleanup result |
-| ![Toast](docs/screens/toast.jpg) A short confirmation | ![Lights down](docs/screens/lights-down.jpg) 45 s without the remote: lights down (the screensaver looks the same) |
+| **Works on** | Valerion projectors with Google TV (Android 12, Hisense-made software). Built and tested on the **Valerion StreamMaster Plus 2**; other Valerion Google TV models run the same kind of software and should work the same way. |
+| **What it is** | An Android app (`app.valerion.home`) that becomes your Home screen and screensaver, plus a documented clean-up of the projector (22 unneeded system packages switched off, a few settings changed). |
+| **What it is not** | Not a firmware change, not root, nothing is uninstalled. Google TV's own home stays installed and can come back with one setting. |
+| **Status** | Finished and in daily use on one projector (version 1.0, November 2026). |
 
-All pictures are screenshots taken from the projector itself (1920 × 1080; the projector scales them to 4K).
+> **Use at your own risk.** You install it over ADB and it changes system settings. Read
+> [DISCLAIMER.md](DISCLAIMER.md). Not affiliated with Valerion, Hisense, Google or Sony.
 
-## What it does
+## Features
 
-- **Home**: a full-screen photo (three calm, dark pictures that change every 10 minutes), a big clock with
-  frosted-glass digits, the date, the weather and any weather warning; under it your apps as a plain list
-  (up to 9) with a rail on the left; Inputs and Settings at the bottom; Now playing at the bottom right.
-- **The remote**: arrows move, OK opens, hold OK for an app's menu, Back steps back. The chosen row steps
-  right and a short bright piece lights up on the rail.
-- **Forecast**: now, the next 12 hours, 10 days, and ten detail tiles (wind, feels like, humidity,
-  precipitation, UV, sunrise/sunset, visibility, pressure, air quality, moon).
-- **Inputs**: HDMI ports by name, the PlayStation with its own mark, a green or red dot from HDMI-CEC.
-  When the console is switched on, a "PS5 Powered On" notice appears; OK switches to it.
-- **Close apps / Clear cache**: done for every installed app through Android's own Settings pages, behind a
-  picture of Home with a progress card (an ordinary app cannot do this itself on this device).
-- **Lights down** after 45 s, **screensaver** with the same look, quiet UI sounds (quieter at night).
-- **The Home button**: an accessibility service brings this Home forward whenever Google TV's home comes up,
-  without filtering keys (filtering keys breaks the Volume keys on this board).
+Every feature, with pictures: **[docs/FEATURES.md](docs/FEATURES.md)**. In short:
 
-## Start here
+**Home screen**
+- A full-screen photo that changes every 10 minutes (three calm, dark pictures, slow cross-fade).
+- A big clock with frosted-glass digits, the date, and a weather line: temperature, sky and any weather warning.
+- Your apps as a plain list (up to 9). The chosen one steps right and lights up on a thin rail.
+- **Inputs** and **Settings** at the bottom, **Now playing** (cover, song, progress) at the bottom right.
+- After 45 seconds without the remote the list fades and the picture dims: only the clock stays.
 
-| If you want to... | Read |
+**Screens**
+- **Weather forecast**: now, the next 12 hours, 10 days, and ten detail tiles (wind, feels like, humidity,
+  rain, UV, sunrise and sunset, visibility, pressure, air quality, moon). Official weather warnings.
+- **All apps** A to Z; hold OK to put an app on Home or take it off.
+- **Inputs**: HDMI ports by their names, a green dot when the device on it is on, red when off.
+- **Settings**: Close apps, Clear cache, Google TV's own home, the projector's full settings.
+- **Hold OK on an app**: Move it, Remove it from Home, App info.
+
+**Smart touches**
+- "PS5 Powered On" notice when the console is switched on; OK switches to it.
+- Close apps / Clear cache really work for every installed app (done through Android's own Settings pages).
+- Glass notices, soft interface sounds (quieter at night), smooth animations on a 100-inch wall.
+- The same calm look as the screensaver.
+- Takes over the Home button reliably and repairs itself if the projector's cleaner stops it.
+- No ads, no tracking; the only internet requests are for the weather.
+
+## What was done to the projector
+
+| | Details |
 |---|---|
-| Do something similar on your own TV with Claude Code | [PROMPT.md](PROMPT.md) (paste it), then [AGENTS.md](AGENTS.md) |
-| Know what was switched off and why | [docs/DEBLOAT.md](docs/DEBLOAT.md) |
-| Know which settings were changed (and how to undo each) | [docs/TWEAKS.md](docs/TWEAKS.md) |
-| Know what is special about this projector | [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md) |
-| Change it for another device or place | [docs/ADAPTING.md](docs/ADAPTING.md) |
-| See how it was built, step by step | [docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md) |
-| See the design decisions (and what was tried and dropped) | [docs/DESIGN.md](docs/DESIGN.md) |
-| Understand the code | [android/ARCHITECTURE.md](android/ARCHITECTURE.md) |
-| Build and test it | [docs/BUILDING.md](docs/BUILDING.md) |
+| **Clean-up (debloat)**: 22 system packages **switched off** (not uninstalled): content recognition (ACR), partner tracking, silent app installs, shop/hotel/factory modes, Alexa, broadcast extras a projector has no use for. Everything that runs the projector stays on. | [docs/DEBLOAT.md](docs/DEBLOAT.md) |
+| **Settings**: the Home button service, a permission so it can repair itself, the Now playing permission, the screensaver, private DNS that blocks ads (AdGuard). Each with its undo command. | [docs/TWEAKS.md](docs/TWEAKS.md) |
+| **Workarounds** for Google TV's limits: taking over the Home button without breaking the Volume key, keeping the remote's Netflix / YouTube / Prime buttons working, surviving the projector's app cleaner, Close apps and Clear cache without system rights, and more. | [docs/WORKAROUNDS.md](docs/WORKAROUNDS.md) |
+| **What we learned about Valerion projectors**: the interface is drawn at 1080p and scaled to 4K, the Home key always opens Google TV, held Volume breaks if keys are filtered, the projector turns Google Assistant back on by itself, and more. | [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md) |
 
-## Folders
+## How to get it on your projector
 
-| Folder | What |
+The easiest way is to let an AI coding assistant (such as Claude Code) do it with you:
+
+1. Install [Claude Code](https://claude.com/claude-code) (or a similar assistant) on a computer on the same Wi-Fi.
+2. On the projector: Settings → System → About → press OK on "Build" 7 times; then Developer options →
+   turn on **USB debugging** and **Network debugging**.
+3. Clone this repo, open it in the assistant, and paste the text from **[PROMPT.md](PROMPT.md)** with your model
+   and your city filled in.
+4. The assistant reads [AGENTS.md](AGENTS.md) (safety rules and the steps), checks your projector, backs it up,
+   asks before every change, sets the weather to your city, builds the app and installs it.
+
+Doing it by hand: [docs/BUILDING.md](docs/BUILDING.md) (build and install) and [docs/TWEAKS.md](docs/TWEAKS.md)
+(the settings). Things you will want to change for your home (your city's weather, your consoles):
+[docs/ADAPTING.md](docs/ADAPTING.md).
+
+**Another Android TV or Google TV device** (Sony, TCL, Philips, Xiaomi, Chromecast with Google TV, Nvidia
+Shield...): the app runs on any Android TV 8.0 or newer; how to take over the Home button and what to check is in
+[docs/OTHER-ANDROID-TV.md](docs/OTHER-ANDROID-TV.md).
+
+## Repository
+
+| Folder / file | What is in it |
 |---|---|
-| `android/` | The Android app (`app.valerion.home`): plain Java, Android Views drawn on Canvas, no libraries. Tests with Paparazzi (pictures drawn on the computer). |
-| `web/` | Only what the app build copies in: the three pictures (1080p, 4K and a blurred "glass" copy) and the PlayStation mark. |
-| `tools/` | `make-calm-scene.py` (turns a photo into a scene), `test/paparazzi.sh` (picture tests), `test/list-perf.sh` (speed on the device). |
-| `docs/` | How and why, and the screenshots. |
+| [`android/`](android/) | The app's source code: plain Java, no libraries, about 6,000 lines. How it works: [android/ARCHITECTURE.md](android/ARCHITECTURE.md). |
+| [`docs/`](docs/) | Every feature, the workarounds, the clean-up list, the settings, Valerion notes, other Android TV devices, adapting, building, design, how it was built; screenshots. See [docs/README.md](docs/README.md). |
+| [`web/`](web/) | The three background pictures and the PlayStation mark the app build copies in. |
+| [`tools/`](tools/) | A script that turns a photo into a background, and the test scripts. |
+| [`licenses/`](licenses/) | The font license. |
+| [AGENTS.md](AGENTS.md), [CLAUDE.md](CLAUDE.md), [PROMPT.md](PROMPT.md) | For your AI assistant: safety rules, steps, and the prompt to paste. |
+| [DISCLAIMER.md](DISCLAIMER.md), [LICENSE](LICENSE), [CREDITS.md](CREDITS.md) | Use at your own risk; MIT license; photo, font and trademark credits. |
 
-## Built with
+## How it was made
 
-- [Claude Code](https://claude.com/claude-code) doing the work on a Windows PC, the owner deciding everything that shows.
-- ADB over the network for everything on the device; [Paparazzi](https://github.com/cashapp/paparazzi) for picture tests.
-- [Open-Meteo](https://open-meteo.com) (weather and air quality, no key) and [MeteoAlarm](https://meteoalarm.org) (warnings).
-- The [Onest](https://fonts.google.com/specimen/Onest) typeface (SIL Open Font License).
+Step by step on a real projector in November 2026: discovery and backup of the projector, the clean-up in small
+batches, a first home screen as a web page, then a native Android app, many design rounds checked with
+screenshots from the projector, code reviews, bug hunts and speed tests on the device. The full story:
+[docs/HOW-IT-WAS-BUILT.md](docs/HOW-IT-WAS-BUILT.md). Why it looks the way it does: [docs/DESIGN.md](docs/DESIGN.md).
+How it gets around Google TV's limits: [docs/WORKAROUNDS.md](docs/WORKAROUNDS.md).
 
-## Photos
+## Questions
 
-The three pictures are made from: Francesco Ungaro ([Pexels](https://www.pexels.com/photo/12189327/)),
-Diana Rafira ([Unsplash](https://unsplash.com/photos/gSFeS7a7ZkY)) and Reed Geiger
-([Unsplash](https://unsplash.com/photos/mGU0TVjsfnU)), under the Pexels and Unsplash licenses. They were
-cropped, darkened and blurred for this app (`tools/make-calm-scene.py`). See [CREDITS.md](CREDITS.md).
+- **Is Google TV gone?** No. It stays installed; Settings → Google TV opens it, and switching one setting off makes
+  it the Home again ([docs/TWEAKS.md](docs/TWEAKS.md)).
+- **Can I undo everything?** Yes. Every switched-off package comes back with `pm enable`, every setting has its
+  undo command, and the app can be uninstalled.
+- **Do the remote's YouTube / Netflix / Prime buttons still work?** Yes.
+- **Will a projector update break it?** After a system update the app checks the setup and puts back what it can
+  (the Home button service, the screensaver, DNS); it tells you if a switched-off app came back.
+- **Is there a ready APK?** Not yet: the weather place is written in the code (Tallinn), so build it with your city.
 
-## License
+## License and credits
 
-The code and documents: MIT ([LICENSE](LICENSE)). The photos keep their own licenses (above); the Onest and
-Inter fonts are under the SIL Open Font License ([licenses/OFL-fonts.txt](licenses/OFL-fonts.txt)). The
-PlayStation mark belongs to Sony; it is used only to label the console's input. Full list: [CREDITS.md](CREDITS.md).
-No warranty: see [DISCLAIMER.md](DISCLAIMER.md).
+Code and documents: MIT ([LICENSE](LICENSE)). Photos: Francesco Ungaro (Pexels), Diana Rafira and Reed Geiger
+(Unsplash), under their own licenses. Fonts: Onest and Inter, SIL Open Font License
+([licenses/OFL-fonts.txt](licenses/OFL-fonts.txt)). The PlayStation mark belongs to Sony and only labels the
+console's input. Details: [CREDITS.md](CREDITS.md).
