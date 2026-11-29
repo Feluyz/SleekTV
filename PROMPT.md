@@ -10,8 +10,8 @@ Keep the device on. Read [DISCLAIMER.md](DISCLAIMER.md) first: you do this at yo
 
 ---
 
-I want to clean up my Android TV / Google TV device and give it its own calm home screen, the way the
-SleekTV repo in this folder did on a Valerion projector. My device is: <MODEL NAME HERE>. I live in:
+I want to put SleekTV (the repo in this folder) on my Valerion projector, or on my Android TV / Google TV
+device, and clean it up the same way. My device is: <MODEL NAME HERE>. I live in:
 <CITY, COUNTRY> (for the weather). I am not a developer: explain things simply, in <MY LANGUAGE>.
 
 Read DISCLAIMER.md and AGENTS.md first and follow AGENTS.md's safety rules exactly. Then:
