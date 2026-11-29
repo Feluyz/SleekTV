@@ -13,7 +13,7 @@ from these photos. They keep their own licenses; the MIT license of this reposit
 The screenshots in `docs/screens/` show these pictures as the app displays them.
 
 ## Fonts
-- **Onest** (The Onest Project Authors) and **Inter** (The Inter Project Authors), in
+- **[Onest](https://fonts.google.com/specimen/Onest)** (The Onest Project Authors) and **[Inter](https://rsms.me/inter/)** (The Inter Project Authors), in
   `android/app/src/main/res/font/`: SIL Open Font License 1.1, see [licenses/OFL-fonts.txt](licenses/OFL-fonts.txt).
 
 ## Marks
